@@ -1,6 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -29,6 +30,9 @@ if (!configured()) {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    if (firebaseConfig.appCheckSiteKey && !firebaseConfig.appCheckSiteKey.startsWith("YOUR_")) {
+      initializeAppCheck(app, { provider: new ReCaptchaV3Provider(firebaseConfig.appCheckSiteKey), isTokenAutoRefreshEnabled: true });
+    }
 
     function getVerifier() {
       if (!verifier) verifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
@@ -89,12 +93,7 @@ if (!configured()) {
       const smsOptIn = $("smsConsent").checked;
       if (!fullName || !barangay || !municipality) return message("Please complete your name, barangay, and municipality.", "error");
       if (!$("termsConsent").checked || !$("privacyConsent").checked) return message("Please confirm the Terms and Privacy Policy.", "error");
-      if (! $("guardianConsent").checked) {
-        // Guardian confirmation is required for registrants who are under 18.
-        // Adults may leave this unchecked; the page cannot verify age.
-        const birthCheck = window.confirm("If you are under 18, please obtain your parent or legal guardian's permission before continuing. Select OK only if you have that permission or are 18 or older.");
-        if (!birthCheck) return message("Please ask your parent or legal guardian before registering.", "error");
-      }
+      if (!$("guardianConsent").checked) return message("Please confirm that you are 18 or older, or that your parent or legal guardian has given permission.", "error");
       try {
         const ref = doc(db, "users", currentUser.uid);
         const existing = await getDoc(ref);
