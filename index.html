@@ -417,6 +417,54 @@ footer strong{color:var(--fg)}
 }
 
 </style>
+
+<style id="phone-layout-only">
+/* Phone layout only: preserve the existing visual style and content. */
+@media screen and (max-width: 780px) {
+  nav {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    gap:10px 14px !important;
+    padding-left:16px !important;
+    padding-right:16px !important;
+  }
+  nav b { grid-column:1; grid-row:1; }
+  nav > div {
+    grid-column:1 / -1 !important;
+    grid-row:2;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+  }
+  nav a { margin:0 !important; min-width:0; text-align:center; }
+  .hero { min-height:0 !important; align-items:stretch !important; }
+  .hero .wrap {
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:22px !important;
+    padding:190px 20px 28px !important;
+  }
+  .hero-copy { width:100%; max-width:680px; margin:0 auto; }
+  .robot { width:100%; margin:0 auto !important; }
+  .tilt { width:min(100%,440px) !important; margin:0 auto; }
+  .chips { position:relative !important; inset:auto !important; margin:0 !important; padding:0 0 24px !important; }
+  .chips .wrap { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px 18px !important; }
+  section { padding-top:56px !important; padding-bottom:56px !important; }
+  .explore,.band .grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:18px !important; }
+  .stage,.panel { width:100%; min-width:0; }
+  .steps { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:14px !important; }
+}
+@media screen and (max-width: 420px) {
+  nav { padding-left:12px !important; padding-right:12px !important; }
+  .hero .wrap { padding-left:14px !important; padding-right:14px !important; }
+  .chips .wrap { gap:10px 12px !important; }
+}
+</style>
+
 </head>
 <body>
 <nav><b>A.R.M.O.R. <i>BOT</i></b><div><a href="#meet">The robot</a><a href="#how">How it works</a><a href="#river">The river</a><a class="navdash" data-dash href="#">Dashboard ↗</a><a class="navdash" href="account.html">Sign in / Sign up</a></div></nav>
