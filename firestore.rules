@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.phoneNumber == request.auth.token.phone_number
+        && request.resource.data.keys().hasOnly([
+          'fullName','phoneNumber','barangay','municipality','smsOptIn',
+          'termsAccepted','privacyAcknowledged','consentUpdatedAt',
+          'createdAt','updatedAt'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.barangay is string
+        && request.resource.data.barangay.size() > 0
+        && request.resource.data.barangay.size() <= 80
+        && request.resource.data.municipality is string
+        && request.resource.data.municipality.size() > 0
+        && request.resource.data.municipality.size() <= 80
+        && request.resource.data.smsOptIn is bool
+        && request.resource.data.termsAccepted == true
+        && request.resource.data.privacyAcknowledged == true;
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.phoneNumber == resource.data.phoneNumber
+        && request.resource.data.keys().hasOnly([
+          'fullName','phoneNumber','barangay','municipality','smsOptIn',
+          'termsAccepted','privacyAcknowledged','consentUpdatedAt',
+          'createdAt','updatedAt'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.barangay is string
+        && request.resource.data.barangay.size() > 0
+        && request.resource.data.barangay.size() <= 80
+        && request.resource.data.municipality is string
+        && request.resource.data.municipality.size() > 0
+        && request.resource.data.municipality.size() <= 80
+        && request.resource.data.smsOptIn is bool
+        && request.resource.data.termsAccepted == true
+        && request.resource.data.privacyAcknowledged == true;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+    // No client access to subscriber lists or server-managed collections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
