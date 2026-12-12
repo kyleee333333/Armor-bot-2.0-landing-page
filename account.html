@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Community Alerts | A.R.M.O.R. BOT 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">A.R.M.O.R. <i>BOT 2.0</i></a><a class="back" href="index.html">← Back to home</a></header>
+<main class="shell">
+<section class="intro"><span class="eyebrow">COMMUNITY FLOOD ALERTS</span><h1>Stay informed.<br><em>Stay prepared.</em></h1><p>Register your mobile number to receive A.R.M.O.R. BOT flood-warning SMS updates for your barangay and municipality.</p><div class="note"><b>Important:</b> SMS alerts are an additional warning channel. Always follow official instructions from your LGU and emergency responders.</div></section>
+<section class="form-card">
+<div class="card-head"><span class="step">01 / ACCOUNT</span><h2>Sign in or sign up</h2><p>We’ll verify your mobile number with a one-time code.</p></div>
+<form id="phone-form">
+<label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+639171234567" required pattern="\+[1-9][0-9]{7,14}">
+<small>Use international format, e.g. +639XXXXXXXXX.</small>
+<button class="primary" type="submit" id="send-code">Send verification code</button>
+<div id="recaptcha-container"></div>
+</form>
+<form id="verify-form" hidden>
+<label for="otp">Verification code</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" required>
+<button class="primary" type="submit">Verify number</button>
+</form>
+<form id="profile-form" hidden>
+<div class="divider"></div><span class="step">02 / YOUR DETAILS</span>
+<label for="fullName">Full name</label><input id="fullName" maxlength="100" autocomplete="name" required>
+<label for="barangay">Barangay</label><input id="barangay" maxlength="80" autocomplete="address-level3" required>
+<label for="municipality">Municipality</label><input id="municipality" maxlength="80" autocomplete="address-level2" value="Cabarroguis" required>
+<label class="check"><input id="smsConsent" type="checkbox"><span><b>Yes, I want to receive A.R.M.O.R. BOT SMS flood alerts.</b><small>This is optional. I understand that standard SMS charges may apply and I can withdraw consent by contacting the project administrator.</small></span></label>
+<label class="check"><input id="termsConsent" type="checkbox" required><span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</span></label>
+<label class="check"><input id="privacyConsent" type="checkbox" required><span>I have read and understood the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<label class="check"><input id="guardianConsent" type="checkbox"><span>If I am under 18, my parent or legal guardian has reviewed this registration and agrees to the processing described in the Privacy Policy.</span></label>
+<button class="primary" type="submit">Save my registration</button>
+</form>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="account-actions" hidden><button id="sign-out" class="secondary" type="button">Sign out</button></div>
+<p class="fine">Your details are stored in Firebase and are not displayed publicly. SMS delivery is not active until the project administrator connects and configures an SMS gateway.</p>
+</section>
+</main>
+<footer>© A.R.M.O.R. BOT 2.0 · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+<script type="module" src="account.js"></script>
+</body></html>
