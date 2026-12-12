@@ -75,9 +75,9 @@ h2{font-size:clamp(38px,5.4vw,66px);font-weight:800;margin-bottom:14px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{background:linear-gradient(160deg,#12304d,#0c2238)}}
 :root[data-theme="dark"] .stage{background:linear-gradient(160deg,#16314c,#0c2238)}
 .stage .in{position:relative}.stage img{display:block;width:100%;height:auto}
-.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 12px #0006;transition:transform .2s,background .2s}
-.pin.on,.pin:hover{background:var(--orange);color:#1a0d00;transform:scale(1.25)}
-.pin.on::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--orange);animation:pulse 1.6s infinite}
+.pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;font:700 11px Inter,sans-serif;cursor:pointer;box-shadow:0 3px 9px #0006;transition:transform .2s,background .2s}
+.pin.on,.pin:hover{background:var(--orange);color:#1a0d00;transform:scale(1.1)}
+.pin.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--orange);animation:pulse 1.6s infinite}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
 .panel h3{font-size:34px;color:var(--orange);margin-bottom:8px}.panel p{margin:0;color:var(--muted)}
 .list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -552,7 +552,7 @@ footer strong{color:var(--fg)}
   .explore, .steps, .band .grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:16px !important; }
   .stage, .panel, .step, .facts { width:100% !important; min-width:0 !important; }
   .stage { padding:10px !important; border-radius:16px !important; }
-  .pin { width:32px !important; height:32px !important; }
+  .pin { width:24px !important; height:24px !important; margin:-12px 0 0 -12px !important; font-size:11px !important; }
   .panel { padding:18px !important; border-radius:16px !important; }
   .panel h3 { font-size:30px !important; }
   .list { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
