@@ -14,7 +14,7 @@
 4. In Authentication → Settings → Authorized domains, add the exact GitHub Pages hostname used by this site (for example, `kyleee333333.github.io`). Add any custom domain too.
 5. In Firestore Database, create a database and deploy the contents of `firestore.rules` as the Firestore Rules. Do not use test mode.
 6. Test phone verification with Firebase's test phone numbers first. Review quotas, billing, country availability, abuse controls, and applicable consent requirements before enabling real SMS verification.
-7. Enable Firebase App Check for the web app (reCAPTCHA Enterprise or the supported web provider) and enforce it for Firestore after validating the production site. Configure the site key in the Firebase Console; never commit private credentials.
+7. Enable Firebase App Check for the web app using the reCAPTCHA v3 provider. Add its public site key as `appCheckSiteKey` in `firebase-config.js`, register the deployed domain with the reCAPTCHA provider, and enforce App Check for Firestore only after validating the production site. Never commit private credentials.
 8. Replace the DPO, official email, and organization placeholders in `privacy.html`. Have the responsible organization review the Privacy Policy and Terms before public use.
 
 ## HTTPS and firewall
