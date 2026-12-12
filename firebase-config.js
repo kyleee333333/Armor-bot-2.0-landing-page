@@ -1,12 +1,13 @@
-// Replace these values with the Firebase Web App config from Firebase Console.
-// These client config values identify your Firebase project; never put service-account
-// private keys, Admin SDK credentials, or SMS-provider secrets in this file.
+// Firebase Web App configuration for the A.R.M.O.R. BOT landing page.
+// These are client-side project identifiers, not Admin SDK credentials.
+// Keep Firestore Rules, Authentication settings, and App Check enabled.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID",
+  apiKey: "AIzaSyB8WKF-pJdKFgtNeHczlL2dRKMZSd17Lmo",
+  authDomain: "armor-bot.firebaseapp.com",
+  projectId: "armor-bot",
+  storageBucket: "armor-bot.firebasestorage.app",
+  messagingSenderId: "836306601121",
+  appId: "1:836306601121:web:0a4808b9faf38d857adce0",
+  measurementId: "G-098PKNZYS3",
   appCheckSiteKey: "YOUR_RECAPTCHA_V3_SITE_KEY"
 };
