@@ -465,6 +465,63 @@ footer strong{color:var(--fg)}
 }
 </style>
 
+
+<style>
+/* Consolidated phone layout: layout-only overrides */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  nav {
+    position:sticky !important; top:0 !important; left:auto !important; right:auto !important;
+    display:grid !important; grid-template-columns:1fr !important; gap:10px !important;
+    padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 12px !important;
+    background:#0b2545 !important; align-items:stretch !important;
+  }
+  nav b { font-size:24px !important; line-height:1.1 !important; }
+  nav > div {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    width:100% !important; gap:8px !important; min-width:0 !important;
+  }
+  nav a, nav a.navdash {
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    min-width:0 !important; min-height:44px !important; margin:0 !important;
+    padding:9px 8px !important; font-size:14px !important; line-height:1.25 !important;
+    text-align:center !important; white-space:normal !important; border-radius:10px !important;
+    border:1px solid #ffffff38 !important; background:#ffffff12 !important; color:#fff !important;
+  }
+  nav a.navdash:last-child { background:#ff7a1a !important; color:#1a0d00 !important; border-color:#ff7a1a !important; }
+  .hero { min-height:0 !important; align-items:stretch !important; }
+  .hero .wrap {
+    width:100% !important; display:flex !important; flex-direction:column !important;
+    align-items:stretch !important; gap:22px !important;
+    padding:38px 18px 26px !important;
+  }
+  .hero-copy { width:100% !important; min-width:0 !important; }
+  .hero h1 { font-size:clamp(43px,11vw,66px) !important; line-height:1.02 !important; overflow-wrap:normal !important; }
+  .lead { font-size:16px !important; line-height:1.6 !important; }
+  .btns { display:grid !important; grid-template-columns:1fr !important; width:100% !important; gap:10px !important; }
+  .btn { display:flex !important; width:100% !important; min-height:50px !important; align-items:center !important; justify-content:center !important; font-size:16px !important; }
+  .robot { width:100% !important; min-width:0 !important; margin:0 auto !important; }
+  .tilt { width:min(100%,440px) !important; margin:0 auto !important; }
+  .chips { position:relative !important; inset:auto !important; margin:0 !important; padding:0 0 20px !important; }
+  .chips .wrap { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+  section { padding:52px 0 !important; }
+  .explore, .band .grid, .steps { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:14px !important; }
+  .stage, .panel, .step, .facts { width:100% !important; min-width:0 !important; }
+  .stage { padding:10px !important; }
+  .panel { padding:18px !important; }
+  .pin { width:28px !important; height:28px !important; }
+  .sub, .panel p, .step p, .band p { font-size:16px !important; line-height:1.6 !important; }
+  footer { padding:28px 16px max(32px,env(safe-area-inset-bottom)) !important; }
+}
+@media (max-width: 380px) {
+  nav { padding-left:12px !important; padding-right:12px !important; }
+  nav b { font-size:22px !important; }
+  .hero .wrap { padding-left:14px !important; padding-right:14px !important; }
+  .hero h1 { font-size:42px !important; }
+  .chips .wrap { gap:10px !important; }
+}
+</style>
+
 </head>
 <body>
 <nav><b>A.R.M.O.R. <i>BOT</i></b><div><a href="#meet">The robot</a><a href="#how">How it works</a><a href="#river">The river</a><a class="navdash" data-dash href="#">Dashboard ↗</a><a class="navdash" href="account.html">Sign in / Sign up</a></div></nav>
