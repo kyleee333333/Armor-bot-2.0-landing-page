@@ -9,5 +9,5 @@ export const firebaseConfig = {
   messagingSenderId: "836306601121",
   appId: "1:836306601121:web:0a4808b9faf38d857adce0",
   measurementId: "G-098PKNZYS3",
-  appCheckSiteKey: "YOUR_RECAPTCHA_V3_SITE_KEY"
+  appCheckSiteKey: "6Lf6uUcuAAAAAM4On3RmCoZNjm9zLc3uattPVHjL"
 };
